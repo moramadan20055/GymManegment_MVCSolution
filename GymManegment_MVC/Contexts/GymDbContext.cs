@@ -8,10 +8,16 @@ namespace GymManegment_MVC.Contexts
     public class GymDbContext:DbContext
     {
 
-        override protected void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        public GymDbContext(DbContextOptions<GymDbContext> options) : base(options)
         {
-            optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=True;TrustServerCertificate=True");
+
+
         }
+
+        //override protected void OnConfiguring(DbContextOptionsBuilder optionsBuilder)
+        //{
+        //    optionsBuilder.UseSqlServer("Server=.;Database=GymDb;Trusted_Connection=True;TrustServerCertificate=True");
+        //}
 
         override protected void OnModelCreating(ModelBuilder modelBuilder)
         {

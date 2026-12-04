@@ -1,3 +1,8 @@
+using GymManegment_MVC.Contexts;
+using GymManegment_MVC.Repositories;
+using GymManegment_MVC.Repositories.Interfaces;
+using Microsoft.EntityFrameworkCore;
+
 namespace GymManegment_MVC
 {
     public class Program
@@ -8,6 +13,17 @@ namespace GymManegment_MVC
 
             // Add services to the container.
             builder.Services.AddControllersWithViews();
+
+
+            //regiter services in DB injection container
+            builder.Services.AddDbContext<GymDbContext >(options =>
+            {
+                options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"));
+            });
+
+            builder.Services.AddScoped<IPlanRepository,PlanRepository>();
+            builder.Services.AddScoped<IMemberShipRepository,MemberShipRepository>();
+
 
             var app = builder.Build();
 
