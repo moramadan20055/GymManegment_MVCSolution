@@ -30,6 +30,19 @@ namespace GymManegment_MVC.Repositories.Classes
             return await _dbcontext.Members.AnyAsync(predicate, ct);
         }
 
+        public async Task<int> DeleteAsync(Member member, CancellationToken ct = default)
+        {
+
+             _dbcontext.Members.Remove(member);
+            return await SaveChanges(ct);
+        }
+
+        public async Task<Member?> FirstOrDefaultAsync(Expression<Func<Member, bool>> predicate, bool tracking = false, CancellationToken ct = default)
+        {
+
+            return await (tracking ? _dbcontext.Members.FirstOrDefaultAsync(predicate, ct) : _dbcontext.Members.AsNoTracking().FirstOrDefaultAsync(predicate, ct));
+        }
+
         public async Task<IEnumerable<Member>> GetAllMembersAsync(CancellationToken ct = default)
         {
             return await _dbcontext.Members.AsNoTracking().ToListAsync();
@@ -48,6 +61,12 @@ namespace GymManegment_MVC.Repositories.Classes
                 .ThenInclude(ms => ms.Plan)
 
                 .FirstOrDefaultAsync(m => m.Id == id);
+        }
+
+        public async Task<int> UpdateAsync(CancellationToken ct = default)
+        {
+
+            return await SaveChanges(ct);
         }
 
         private async Task<int> SaveChanges(CancellationToken ct)

@@ -14,6 +14,8 @@ namespace GymManegment_MVC.Profiles
         MappingMember();
             MappingPlan();
         }
+
+
         private void MappingMember()
         {
 
@@ -28,6 +30,7 @@ namespace GymManegment_MVC.Profiles
                 .ForMember(dest => dest.MembershipStatus , opt => opt.Ignore());
 
 
+
             CreateMap<CreatMemberViewModel, Member>()
                 .ForMember(dest => dest.Address, opt => opt.MapFrom(src => new Address
                 {
@@ -35,6 +38,24 @@ namespace GymManegment_MVC.Profiles
                     City = src.City,
                     Street = src.Street
                 }));
+            CreateMap<Member,UpdateMemberViewModel>()
+                .ForMember(dest => dest.BuildingNumber, opt => opt.MapFrom(src => src.Address.BuildingNumber))
+                .ForMember(dest => dest.City, opt => opt.MapFrom(src => src.Address.City))
+                .ForMember(dest => dest.Street, opt => opt.MapFrom(src => src.Address.Street));
+
+
+            CreateMap<UpdateMemberViewModel, Member>()
+                .ForMember(dest => dest.Name, opt => opt.Ignore())
+                .AfterMap((src, dest) =>
+                {
+                    dest.Address.BuildingNumber = src.BuildingNumber;
+                    dest.Address.City = src.City;
+                    dest.Address.Street = src.Street;
+                    dest.UpdatedAt = DateTime.Now;
+                });
+
+
+
 
 
 
