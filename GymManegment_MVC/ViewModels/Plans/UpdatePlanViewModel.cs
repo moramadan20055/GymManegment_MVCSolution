@@ -1,7 +1,6 @@
-﻿using System.ComponentModel;
-using System.ComponentModel.DataAnnotations;
+﻿using System.ComponentModel.DataAnnotations;
 
-namespace GymManegment_MVC.ViewModels
+namespace GymManegment_MVC.ViewModels.Plans
 {
     public class UpdatePlanViewModel
     {

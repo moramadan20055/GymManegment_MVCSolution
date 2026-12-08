@@ -3,7 +3,7 @@ using GymManegment_MVC.Entities;
 using GymManegment_MVC.Repositories.Interfaces;
 using Microsoft.EntityFrameworkCore;
 
-namespace GymManegment_MVC.Repositories
+namespace GymManegment_MVC.Repositories.Classes
 {
     public class PlanRepository : IPlanRepository
     {
